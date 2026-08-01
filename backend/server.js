@@ -2,12 +2,16 @@ const express = require("express");
 
 const app = express();
 
+const PORT = 5000;
+
 app.get("/status", (req, res) => {
-    res.json({
-        backend: "Running"
+    res.status(200).json({
+        success: true,
+        service: "Backend",
+        status: "Running"
     });
 });
 
-app.listen(5000, () => {
-    console.log("Backend running on port 5000");
+app.listen(PORT, () => {
+    console.log(`🚀 Backend server running on port ${PORT}`);
 });
